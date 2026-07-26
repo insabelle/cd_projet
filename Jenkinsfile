@@ -93,20 +93,7 @@ pipeline {
                 '''
             }
         }
-        stage('Validation manuelle') {
-            steps {
-                input message: 'Déployer vers UAT ?'
-            }
-        }
 
-        stage('Déploiement UAT') {
-            steps {
-                bat '''
-                if not exist C:\\UAT mkdir C:\\UAT
-                xcopy Release C:\\UAT /E /I /Y
-                '''
-            }
-        }
         }
 
     post {
@@ -114,7 +101,6 @@ pipeline {
         success {
             echo '===================================='
             echo 'Déploiement terminé avec succès.'
-            echo 'Release déployée sur tous les environnements.'
             echo '===================================='
         }
 
