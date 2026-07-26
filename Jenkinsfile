@@ -73,56 +73,7 @@ pipeline {
             }
         }
 
-        stage('Déploiement TEST') {
-            steps {
-                bat '''
-                if not exist C:\\TEST mkdir C:\\TEST
-                xcopy Release C:\\TEST /E /I /Y
-                '''
-            }
-        }
-
-        stage('Tests fonctionnels') {
-            steps {
-                bat '''
-                if exist C:\\TEST\\test_calculator.py (
-                    python C:\\TEST\\test_calculator.py
-                ) else (
-                    echo Aucun test fonctionnel trouve.
-                )
-                '''
-            }
-        }
-        stage('Validation manuelle') {
-            steps {
-                input message: 'Déployer vers UAT ?'
-            }
-        }
-
-        stage('Déploiement UAT') {
-            steps {
-                bat '''
-                if not exist C:\\UAT mkdir C:\\UAT
-                xcopy Release C:\\UAT /E /I /Y
-                '''
-            }
-        }
-        stage('Déploiement STAGING') {
-            steps {
-                bat '''
-                if not exist C:\\STAGING mkdir C:\\STAGING
-                xcopy Release C:\\STAGING /E /I /Y
-                '''
-            }
-        }
-        stage('Déploiement PRODUCTION') {
-            steps {
-                bat '''
-                if not exist C:\\PRODUCTION mkdir C:\\PRODUCTION
-                xcopy Release C:\\PRODUCTION /E /I /Y
-                '''
-            }
-        }}
+       }
 
     post {
 
