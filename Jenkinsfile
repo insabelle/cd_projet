@@ -93,11 +93,7 @@ pipeline {
                 '''
             }
         }
-        stage('Validation manuelle') {
-            steps {
-                input message: 'Déployer vers UAT ?'
-            }
-        }
+       
 
        }
 
